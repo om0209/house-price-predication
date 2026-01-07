@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>House Price Prediction</h1>
+    <form action="/predict" method="post">
+        <input type="number" name="area" placeholder="Area (sqft)" required>
+
+        <p>House Type</p>
+        <select name="house_type">
+            <option value="Flat">Flat</option>
+            <option value="Banglo">Banglo</option>
+        </select>
+
+        <p>Bedrooms</p>
+        <input type="number" name="bedrooms_count" placeholder="Number of Bedrooms" min="0">
+        <select name="bedroom_type">
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="luxury">Luxury</option>
+        </select>
+
+        <p>Bathrooms</p>
+        <input type="number" name="bath_count" placeholder="Number of Bathrooms" min="0">
+        <select name="bath_type">
+            <option value="small">Small</option>
+            <option value="luxury">Luxury</option>
+        </select>
+
+        <p>Kitchens</p>
+        <input type="number" name="kitchen_count" placeholder="Number of Kitchens" min="0">
+        <select name="kitchen_type">
+            <option value="small">Small</option>
+            <option value="luxury">Luxury</option>
+        </select>
+
+        <p>Halls</p>
+        <input type="number" name="hall_count" placeholder="Number of Halls" min="0">
+        <select name="hall_type">
+            <option value="small">Small</option>
+            <option value="luxury">Luxury</option>
+        </select>
+
+        <p>Rate Type</p>
+        <input type="radio" name="rate_type" value="auto" checked> Auto
+        <input type="radio" name="rate_type" value="manual"> Manual
+        <input type="number" name="rate" placeholder="Manual Rate">
+
+        <button type="submit">Calculate Price</button>
+    </form>
+
+    {% if price %}
+        <div class="price-display">{{ price }}</div>
+    {% endif %}
+
+    <a href="/feedback" class="feedback-btn">Feedback</a>
+</div>
+</body>
+</html>

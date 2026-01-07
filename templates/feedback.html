@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Feedback</h1>
+    <form action="/feedback" method="post">
+        <p>Name</p>
+        <input type="text" name="name" placeholder="Your Name" required>
+
+        <p>Rating (1-5)</p>
+        <input type="number" name="rating" min="1" max="5" required>
+
+        <p>Comment</p>
+        <input type="text" name="comment" placeholder="Your feedback" required>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+
+    <a href="/" class="back-btn">Back to Home</a>
+</div>
+</body>
+</html>
